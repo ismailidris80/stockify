@@ -21,6 +21,10 @@ class Barang extends Model
         'satuan',
     ];
 
+    // Casts untuk tipe data
+    protected $casts = [
+        'harga' => 'decimal:2',
+    ];
 
     // Relasi ke transaksi
     public function transactions()
@@ -58,24 +62,9 @@ class Barang extends Model
         }
     }
 
-    // Method untuk update stok dengan mencatat transaksi
+    // Method untuk mencatat transaksi (stok sudah diupdate sebelumnya)
     public function updateStock($type, $quantity, $price = null, $description = null, $reference = null)
     {
-        // Simpan stok lama sebelum perubahan
-        $currentStock = $this->stok;
-        
-        if ($type === 'masuk') {
-            $newStock = $currentStock + $quantity;
-        } elseif ($type === 'keluar') {
-            $newStock = $currentStock - $quantity;
-        } else {
-            return $this; // Type tidak valid
-        }
-
-        // Update stok langsung
-        $this->stok = $newStock;
-        $this->save();
-
         // Catat transaksi
         $this->transactions()->create([
             'type' => $type,

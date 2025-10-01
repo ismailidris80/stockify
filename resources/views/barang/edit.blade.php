@@ -8,7 +8,7 @@
 
     <form action="{{ route('barang.update', $barang->id) }}" method="POST" class="space-y-4">
         @csrf
-        @method('PUT')
+        @method('PATCH')
 
         <div>
             <label for="kode_barang" class="block text-sm font-medium text-gray-700">Kode Barang</label>
